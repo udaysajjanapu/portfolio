@@ -1,0 +1,180 @@
+Sajjanapu Uday | Full-Stack Portfolio
+
+A personal portfolio project built to showcase my education, technical skills, projects, and development journey.
+
+This project uses a modern full-stack architecture with Node.js, Express, PostgreSQL, Docker, and optional AWS integration.
+
+About Me
+
+I am Sajjanapu Uday, a B.Tech Computer Science and Engineering student at Hyderabad Institute of Technology and Management (HITAM).
+
+My interests include software development, programming, databases, cloud computing, and Internet of Things.
+
+Technology Stack
+
+Technology| Purpose
+HTML, CSS, JavaScript| Frontend
+Node.js| Backend runtime
+Express.js| Web server and API
+PostgreSQL| Database
+Docker| Application containerization
+Docker Compose| Multi-container setup
+Python| Static website preview
+AWS S3| Optional cloud file storage
+
+Features
+
+- Responsive personal portfolio website
+- About me and education sections
+- Technical skills section
+- Dynamic project listing
+- Owner login system
+- Password hashing using bcrypt
+- Owner dashboard
+- Add and delete projects
+- Contact form
+- PostgreSQL message storage
+- Session-based authentication
+- Login rate limiting
+- Docker and Docker Compose configuration
+- AWS deployment documentation
+- Environment variable configuration
+
+Project Structure
+
+portfolio/
+├── Dockerfile
+├── compose.yaml
+├── server.js
+├── package.json
+├── local_server.py
+├── .env.example
+├── .gitignore
+├── README.md
+├── infra/
+│   └── aws/
+│       └── README.md
+└── public/
+    ├── index.html
+    ├── admin.html
+    ├── admin.js
+    └── style.css
+
+Requirements
+
+- Node.js 22 or later
+- npm
+- Docker Desktop
+- Docker Compose
+
+Installation
+
+Clone the repository:
+
+git clone https://github.com/udaysajjanapu/portfolio.git
+cd portfolio
+
+Install dependencies:
+
+npm install
+
+Create your environment file:
+
+cp .env.example .env
+
+Edit ".env" and configure your own:
+
+- Database password
+- Session secret
+- Admin email
+- Admin password
+
+Use a long, unique password and a randomly generated session secret.
+
+Run with Docker
+
+docker compose up --build
+
+Open the portfolio:
+
+http://localhost:3000
+
+Open the owner dashboard:
+
+http://localhost:3000/admin
+
+Stop the application:
+
+docker compose down
+
+Stop and delete the database volume (this permanently deletes its stored data):
+
+docker compose down -v
+
+Run Without Docker
+
+Start PostgreSQL separately and configure "DATABASE_URL" in ".env" to point to your database.
+
+Install dependencies:
+
+npm install
+
+Start the application:
+
+npm start
+
+API Endpoints
+
+Method| Endpoint| Purpose
+GET| "/api/projects"| View projects
+POST| "/api/projects"| Add project (owner only)
+DELETE| "/api/projects/:id"| Delete project (owner only)
+POST| "/api/login"| Owner login
+POST| "/api/logout"| Owner logout
+GET| "/api/me"| Check login status
+POST| "/api/contact"| Submit contact message
+GET| "/api/messages"| View messages (owner only)
+
+AWS Integration
+
+AWS deployment planning is documented in "infra/aws/README.md".
+
+Potential services include:
+
+- Amazon EC2
+- Amazon S3
+- AWS IAM
+- Amazon CloudWatch
+
+AWS infrastructure and S3 upload functionality require additional configuration and are not automatically provisioned by this starter project.
+
+Security Practices
+
+- Environment variables for sensitive configuration
+- Password hashing with bcrypt
+- Session-based owner authentication
+- HTTP security headers
+- Login rate limiting
+- Parameterized database queries
+- Private database credentials
+- No committed ".env" file
+
+Developer
+
+Sajjanapu Uday
+
+- GitHub: https://github.com/udaysajjanapu
+
+Future Improvements
+
+- AWS S3 image upload integration
+- Resume download functionality
+- Project editing functionality
+- Email notifications
+- Improved dashboard analytics
+- Automated deployment using GitHub Actions
+- Cloud deployment
+
+---
+
+Made with ❤️ by Sajjanapu Uday
