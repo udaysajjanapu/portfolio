@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sajjanapu Uday - B.Tech Computer Science student and aspiring software developer.">
+  <title>Sajjanapu Uday | Portfolio</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="/">UDAY<span>.</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="/admin">Owner Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">B.TECH CSE STUDENT · HITAM</p>
+      <h1>Hello, I'm <span>Sajjanapu Uday</span></h1>
+      <p class="hero-text">
+        Aspiring Software Developer | Java | Python | C | DBMS
+      </p>
+      <a class="button" href="#projects">Explore My Work</a>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About Me</h2>
+      <p>
+        I am a Computer Science and Engineering student at HITAM.
+        I enjoy learning programming, building applications and
+        exploring software development, databases, cloud computing
+        and Internet of Things technologies.
+      </p>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Technical Skills</h2>
+      <div class="skills">
+        <span>Java</span><span>Python</span><span>C</span>
+        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        <span>DBMS</span><span>Linux</span><span>AWS Basics</span>
+        <span>Docker Basics</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Education</h2>
+      <div class="card">
+        <h3>B.Tech – Computer Science and Engineering</h3>
+        <p>Hyderabad Institute of Technology and Management (HITAM)</p>
+      </div>
+      <div class="card">
+        <h3>Diploma – Electrical and Electronics Engineering</h3>
+        <p>Polytechnic</p>
+      </div>
+      <div class="card">
+        <h3>ITI – Electrician</h3>
+        <p>Completed one year of apprenticeship training.</p>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>My Projects</h2>
+      <div id="project-list" class="project-grid">
+        <p>Loading projects...</p>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact Me</h2>
+      <form id="contact-form" class="card">
+        <label>Name<input name="name" maxlength="100" required></label>
+        <label>Email<input name="email" type="email" maxlength="254" required></label>
+        <label>Message<textarea name="message" maxlength="3000" required></textarea></label>
+        <button class="button" type="submit">Send Message</button>
+        <p id="contact-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Sajjanapu Uday. Built with HTML, CSS and JavaScript.</p>
+    <p><a href="https://github.com/udaysajjanapu">GitHub Profile</a></p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    async function loadProjects() {
+      const container = document.getElementById("project-list");
+
+      try {
+        const response = await fetch("/api/projects");
+        if (!response.ok) throw new Error();
+
+        const projects = await response.json();
+        container.replaceChildren();
+
+        if (!projects.length) {
+          container.textContent = "Projects will be added soon.";
+          return;
+        }
+
+        projects.forEach(project => {
+          const card = document.createElement("article");
+          card.className = "card";
+
+          const title = document.createElement("h3");
+          title.textContent = project.title;
+
+          const description = document.createElement("p");
+          description.textContent = project.description;
+
+          const stack = document.createElement("p");
+          stack.className = "muted";
+          stack.textContent = project.tech_stack || "";
+
+          card.append(title, description, stack);
+
+          if (project.project_url) {
+            try {
+              const url = new URL(project.project_url);
+              if (url.protocol === "https:" || url.protocol === "http:") {
+                const link = document.createElement("a");
+                link.href = url.href;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "View Project";
+                card.append(link);
+              }
+            } catch {}
+          }
+
+          container.append(card);
+        });
+      } catch {
+        container.textContent = "Unable to load projects.";
+      }
+    }
+
+    document.getElementById("contact-form").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const status = document.getElementById("contact-status");
+      const data = Object.fromEntries(new FormData(form));
+
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        status.textContent = result.message || result.error;
+
+        if (response.ok) form.reset();
+      } catch {
+        status.textContent = "Unable to send message. Please try again.";
+      }
+    });
+
+    loadProjects();
+  </script>
+</body>
+</html>
